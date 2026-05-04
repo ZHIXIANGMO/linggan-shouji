@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵感收集站 - 侧边栏</title>
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+    <div class="sidebar-container">
+        <!-- 头部：看板选择器 -->
+        <header class="sidebar-header">
+            <div class="board-selector">
+                <select id="boardSelect" class="board-select">
+                    <option value="all">全部灵感</option>
+                </select>
+                <button id="newBoardBtn" class="icon-btn" title="新建看板">+</button>
+                <button id="editBoardBtn" class="icon-btn" title="编辑看板">✎</button>
+            </div>
+            <div class="header-actions">
+                <button id="filterToggleBtn" class="action-btn">筛选 ▼</button>
+                <button id="batchModeBtn" class="action-btn">批量操作</button>
+            </div>
+        </header>
+
+        <!-- 筛选器面板 -->
+        <div id="filterPanel" class="filter-panel collapsed">
+            <div class="filter-section">
+                <h4>标签</h4>
+                <div id="tagFilter" class="tag-list">
+                    <!-- 动态生成标签筛选 -->
+                </div>
+            </div>
+            <div class="filter-section">
+                <h4>来源</h4>
+                <div id="sourceFilter" class="checkbox-group">
+                    <label><input type="checkbox" value="Pinterest"> Pinterest</label>
+                    <label><input type="checkbox" value="Behance"> Behance</label>
+                    <label><input type="checkbox" value="Dribbble"> Dribbble</label>
+                    <label><input type="checkbox" value="网页"> 网页</label>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h4>时间范围</h4>
+                <div class="date-range">
+                    <input type="date" id="startDate">
+                    <span>至</span>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button id="resetFilterBtn" class="secondary-btn">重置</button>
+                <button id="applyFilterBtn" class="primary-btn">应用筛选</button>
+            </div>
+        </div>
+
+        <!-- 批量操作工具栏 -->
+        <div id="batchToolbar" class="batch-toolbar hidden">
+            <div class="batch-info">
+                <span id="selectedCount">已选择 0 项</span>
+                <button id="selectAllBtn" class="link-btn">全选</button>
+                <button id="clearSelectionBtn" class="link-btn">清空</button>
+            </div>
+            <div class="batch-actions">
+                <button id="batchMoveBtn" class="action-btn">移动到看板</button>
+                <button id="batchTagBtn" class="action-btn">添加标签</button>
+                <button id="batchRemoveTagBtn" class="action-btn">移除标签</button>
+                <button id="batchExportBtn" class="action-btn">导出选中</button>
+                <button id="batchDeleteBtn" class="action-btn danger">删除</button>
+            </div>
+            <button id="exitBatchBtn" class="icon-btn close-btn">✕</button>
+        </div>
+
+        <!-- 灵感瀑布流 -->
+        <main class="inspiration-content">
+            <div id="masonryGrid" class="masonry-grid">
+                <!-- 灵感卡片动态生成 -->
+            </div>
+            
+            <!-- 空状态 -->
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">💡</div>
+                <h3>还没有灵感</h3>
+                <p>从网页拖拽图片到浏览器任意位置开始收集灵感</p>
+            </div>
+        </main>
+
+        <!-- 底部操作栏 -->
+        <footer class="sidebar-footer">
+            <div class="stats">
+                <span id="totalCount">共 0 条灵感</span>
+            </div>
+            <div class="footer-actions">
+                <button id="obsidianExportBtn" class="primary-btn">导出到 Obsidian</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 新建/编辑看板弹窗 -->
+    <div id="boardModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="boardModalTitle">新建看板</h3>
+            <input type="text" id="boardNameInput" placeholder="看板名称" maxlength="50">
+            <textarea id="boardDescInput" placeholder="描述（可选）" rows="3"></textarea>
+            <div class="modal-actions">
+                <button id="cancelBoardBtn" class="secondary-btn">取消</button>
+                <button id="saveBoardBtn" class="primary-btn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 标签管理弹窗 -->
+    <div id="tagModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="tagModalTitle">管理标签</h3>
+            <div id="tagInputArea">
+                <input type="text" id="newTagInput" placeholder="输入新标签" maxlength="20">
+                <button id="addTagBtn" class="icon-btn">+</button>
+            </div>
+            <div id="existingTags" class="tag-list">
+                <!-- 现有标签 -->
+            </div>
+            <div class="modal-actions">
+                <button id="closeTagModalBtn" class="primary-btn">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量移动看板弹窗 -->
+    <div id="moveBoardModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>移动到看板</h3>
+            <div id="moveBoardList" class="board-radio-list">
+                <!-- 看板列表 -->
+            </div>
+            <div class="modal-actions">
+                <button id="cancelMoveBtn" class="secondary-btn">取消</button>
+                <button id="confirmMoveBtn" class="primary-btn">确认移动</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="sidebar.js"></script>
+</body>
+</html>

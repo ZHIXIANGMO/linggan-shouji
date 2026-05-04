@@ -1,0 +1,116 @@
+/**
+ * 灵感收集站 - 内容脚本样式
+ * 拖拽效果、看板选择提示等
+ */
+
+/* 拖拽时的图片效果 */
+img[data-inspiration-dragging="true"] {
+    opacity: 0.5;
+    cursor: grabbing !important;
+}
+
+/* 拖拽悬停效果 */
+.inspiration-drop-target {
+    position: relative;
+}
+
+.inspiration-drop-target::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 3px dashed #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* 看板选择提示 */
+.inspiration-board-selector {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 16px 24px;
+    z-index: 999999;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.inspiration-board-selector.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.board-selector-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.selector-icon {
+    font-size: 24px;
+}
+
+.selector-text {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 收集成功提示 */
+.inspiration-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    z-index: 999999;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.inspiration-toast.fade-out {
+    animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+/* 页面高亮效果（当侧边栏打开时） */
+.inspiration-page-highlight {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    border: 2px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+/* 图片悬停提示 - 暂时禁用，因为伪元素在img上不生效 */
